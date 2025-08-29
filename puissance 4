@@ -1,0 +1,108 @@
+class Board:
+    def __init__(self,row=6,col=7):
+        self.rows=row
+        self.cols=col
+        self.grid=[]
+        for _ in range(row):
+            row_list=[]
+            for _ in range(col):
+                row_list.append(".")
+            self.grid.append(row_list)
+    def afficher(self):
+        for i in range(self.rows):
+            for j in range(self.cols):
+                print(self.grid[i][j], end=" ")
+            print()
+        for i in range(self.cols):
+            print(i, end=" ")
+        print()
+
+    def play_pawn(self,i,j,symbole):
+
+        nouvel_i = None
+        for i in reversed(range(self.rows)):
+            if self.grid[i][j] == '.':
+                nouvel_i = i
+                break 
+        
+        if self.grid[nouvel_i][j]==".":
+            self.grid[nouvel_i][j]=symbole
+            return True
+        
+
+
+    def full(self):
+        return "" not in self.grid[0]
+    def winer_in_col(self,i,j,symbole):
+        if self.grid[i][j]==symbole:
+            if self.grid[i+1][j]==symbole and self.grid[i+2][j]==symbole and self.grid[i+3][j]==symbole:
+                return ("tu es le gagnant")
+        return("Désolé")
+    def winer_in_rows(self,i,j,symbole):
+        if self.grid[i][j]==symbole:
+            if self.grid[i][j+1]==symbole and self.grid[i][j+2]==symbole and self.grid[i][j+3]==symbole:
+                return("tu es le gangant")
+        return("Désolé")
+    def winer_diagonal(self,i,j,symbole):
+        if self.grid[i][j]==symbole:
+            if self.grid[i+1][j+1]==symbole and self.grid[i+2][j+2]==symbole and self.grid[i+3][j+3]==symbole:
+                return("tu es le gangant")
+        return("Désolé")
+    ###### pour gouche
+    def winer_in_col2(self,i,j,symbole):
+        if self.grid[i][j]==symbole:
+            if self.grid[i-1][j]==symbole and self.grid[i-2][j]==symbole and self.grid[i-3][j]==symbole:
+                return ("tu es le gagnant")
+        return("Désolé")
+    def winer_in_rows2(self,i,j,symbole):
+        if self.grid[i][j]==symbole:
+            if self.grid[i][j-1]==symbole and self.grid[i][j-2]==symbole and self.grid[i][j-3]==symbole:
+                return("tu es le gangant")
+        return("Désolé")
+    def winer_diagonal(self,i,j,symbole):
+        if self.grid[i][j]==symbole:
+            if self.grid[i-1][j-1]==symbole and self.grid[i-2][j-2]==symbole and self.grid[i-3][j-3]==symbole:
+                return("tu es le gangant")
+        return("Désolé")
+    
+
+
+player1="O"
+player2="X"
+current_player=player1
+if __name__ == '__main__':
+    board=Board()
+    board.afficher()
+    resultat=board.play_pawn(0,1,"X")
+    resultat=board.play_pawn(0,3,"O")
+    resultat=board.play_pawn(0,4,"X")
+    board.full()
+    board.winer_in_col()
+    if resultat:
+        board.afficher()
+        print(True)
+    else:
+        print(False) 
+
+
+    # i = int(input('Input i '))
+    j = int(input('Input j '))
+    l = 'O'
+    while board.play_pawn(None ,j , l):
+        board.afficher()
+        l = 'O' if l == 'X' else 'X'
+        # i = int(input('Input i '))
+        j = int(input('Input j '))
+    
+
+
+
+
+
+
+
+
+
+
+    
+ # type: ignore
